@@ -7,20 +7,18 @@ var otherTile;
 var turns = 0;
 
 window.onload = function() {
-    //initialize the 5x5 board
     for (let r = 0; r < rows; r++) {
         for (let c = 0; c < columns; c++) {
-            //<img>
             let tile = document.createElement("img");
             tile.src = "./images/blank.jpg";
 
-            //DRAG FUNCTIONALITY
-            tile.addEventListener("dragstart", dragStart); //click on image to drag
-            tile.addEventListener("dragover", dragOver);   //drag an image
-            tile.addEventListener("dragenter", dragEnter); //dragging an image into another one
-            tile.addEventListener("dragleave", dragLeave); //dragging an image away from another one
-            tile.addEventListener("drop", dragDrop);       //drop an image onto another one
-            tile.addEventListener("dragend", dragEnd);      //after you completed dragDrop
+           
+            tile.addEventListener("dragstart", dragStart);
+            tile.addEventListener("dragover", dragOver); 
+            tile.addEventListener("dragenter", dragEnter);
+            tile.addEventListener("dragleave", dragLeave); 
+            tile.addEventListener("drop", dragDrop);     
+            tile.addEventListener("dragend", dragEnd);     
 
             document.getElementById("board").append(tile);
         }
@@ -45,21 +43,19 @@ window.onload = function() {
         let tile = document.createElement("img");
         tile.src = "./images/" + pieces[i] + ".jpg";
 
-        //DRAG FUNCTIONALITY
-        tile.addEventListener("dragstart", dragStart); //click on image to drag
-        tile.addEventListener("dragover", dragOver);   //drag an image
-        tile.addEventListener("dragenter", dragEnter); //dragging an image into another one
-        tile.addEventListener("dragleave", dragLeave); //dragging an image away from another one
-        tile.addEventListener("drop", dragDrop);       //drop an image onto another one
-        tile.addEventListener("dragend", dragEnd);      //after you completed dragDrop
+        tile.addEventListener("dragstart", dragStart);
+        tile.addEventListener("dragover", dragOver);   
+        tile.addEventListener("dragenter", dragEnter);
+        tile.addEventListener("dragleave", dragLeave); 
+        tile.addEventListener("drop", dragDrop);     
+        tile.addEventListener("dragend", dragEnd);      
 
         document.getElementById("pieces").append(tile);
     }
 }
 
-//DRAG TILES
 function dragStart() {
-    currTile = this; //this refers to image that was clicked on for dragging
+    currTile = this;
 }
 
 function dragOver(e) {
@@ -75,7 +71,7 @@ function dragLeave() {
 }
 
 function dragDrop() {
-    otherTile = this; //this refers to image that is being dropped on
+    otherTile = this;
 }
 
 function dragEnd() {
